@@ -10,6 +10,8 @@
 - 📋 企业资质信息查询
 - 📜 行政许可信息查询
 - 📊 资质证书概况统计
+- 🏆 高新技术企业资质查询
+- 🌿 企业排污许可证查询
 
 ## 环境要求
 
@@ -207,6 +209,36 @@ python server/mcp_server.py streamable-http
 - `certTypeList`: 涵盖证书类别
 - `certLastPublishTime`: 最近获证日期
 
+### 6. qualification_bigdata_hitech_enterprise_cert
+**功能**: 高新技术企业资质查询
+
+查询企业的高新技术企业资质证书信息，包括证书状态、编号、发证机构、颁证日期与有效期。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 企业名称/注册号/统一社会信用代码/企业id
+- `pageIndex` (可选): 页码 - 从1开始，默认1
+- `pageSize` (可选): 分页大小 - 一页最多获取50条数据，默认10
+- `keywordType` (可选): 主体类型 - name：企业名称，nameId：企业id，regNumber：注册号，socialCreditCode：统一社会信用代码
+
+**返回值**:
+- `total`: 总数
+- `resultList`: 高新技术企业证书明细列表（含 `certId`、`certStatus`、`certPublishTime`、`certAuthority`、`certType`、`certExpireTime`）
+
+### 7. qualification_bigdata_pollution_permit
+**功能**: 企业排污许可证查询
+
+分页查询企业排污许可证资质信息，包含证书编号、发证机构、许可状态、颁证日期及截止日期。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 企业名称/注册号/统一社会信用代码/企业id
+- `pageIndex` (可选): 页码 - 从1开始，默认1
+- `pageSize` (可选): 分页大小 - 一页最多获取50条数据，默认10
+- `keywordType` (可选): 主体类型 - name：企业名称，nameId：企业id，regNumber：注册号，socialCreditCode：统一社会信用代码
+
+**返回值**:
+- `total`: 总数
+- `resultList`: 排污许可证资质明细列表
+
 ## 使用场景
 
 1. **资质验证**: 企业、投资者、合作伙伴或监管机构快速获取企业资质背景
@@ -245,3 +277,9 @@ python server/mcp_server.py streamable-http
 12. 百度总共有多少张资质证书？最近一年新增了多少？
 13. 阿里巴巴初次获证是什么时候？涵盖哪些证书类别？
 14. 华为最近获证日期是什么时候？证书数量趋势如何？
+
+### qualification_bigdata_hitech_enterprise_cert (高新技术企业资质查询)
+1. 查询某企业的高新技术企业证书编号与有效期
+
+### qualification_bigdata_pollution_permit (企业排污许可证查询)
+1. 查询某制造企业是否持有有效排污许可证
