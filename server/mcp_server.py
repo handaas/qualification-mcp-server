@@ -61,13 +61,20 @@ def call_api(product_id: str, params: dict) -> dict:
     # 调用API
     url = f'https://console.handaas.com/api/v1/integrator/call_api/{INTEGRATOR_ID}'
     try:
-        response = requests.post(url, data=call_params)
+        response = requests.post(url, data=call_params, timeout=30)
         if response.status_code == 200:
-            response_json = response.json()
+            try:
+                response_json = response.json()
+            except ValueError:
+                return "查询失败：上游返回非 JSON 响应"
+            if not isinstance(response_json, dict):
+                return "查询失败：上游返回非对象响应"
             return response_json.get("data", None) or response_json.get("msgCN", None) or response_json
         else:
             return f"接口调用失败，状态码：{response.status_code}"
-    except Exception as e:
+    except requests.Timeout:
+        return "查询失败：上游请求超时"
+    except Exception:
         return "查询失败"
 
 
@@ -345,6 +352,29 @@ def qualification_bigdata_hitech_enterprise_cert(
 
     # 调用API
     return call_api('669f8ec259dda752d9799950', params)
+
+
+@mcp.tool()
+def qualification_bigdata_pollution_permit(
+    matchKeyword: str,
+    pageIndex: Annotated[int, Field(ge=1)] = 1,
+    pageSize: Annotated[int, Field(ge=1, le=50)] = 10,
+    keywordType: str = None,
+) -> dict:
+    """
+    分页查询企业排污许可证资质信息（证书编号、发证机构、许可状态、颁证及截止日期）。
+    """
+    if error := _pagination_error(pageIndex, pageSize, 50):
+        return error
+    params = {
+        'matchKeyword': matchKeyword,
+        'pageIndex': pageIndex,
+        'pageSize': pageSize,
+        'keywordType': keywordType,
+        'certType': '排污许可证',
+    }
+    params = {k: v for k, v in params.items() if v is not None}
+    return call_api('669fb43c20af1f9f069fd234', params)
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@ class PaginationTests(TestCase):
         ("qualification_bigdata_fuzzy_search", {"matchKeyword": "测试企业"}, "675cea1f0e009a9ea37edaa1", 50),
         ("qualification_bigdata_administrative_licenses", {"matchKeyword": "测试企业"}, "669fb610a32fff27615b0c03", 50),
         ("qualification_bigdata_hitech_enterprise_cert", {"matchKeyword": "测试企业"}, "669f8ec259dda752d9799950", 50),
+        ("qualification_bigdata_pollution_permit", {"matchKeyword": "测试企业"}, "669fb43c20af1f9f069fd234", 50),
     )
 
     def test_pagination_bounds_and_validation(self) -> None:
